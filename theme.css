@@ -55,7 +55,7 @@ settings:
 */
 
 /* ==========================================================================
-   Blue Jeans 1.0.8 — Rander Carrijo
+   Blue Jeans 1.0.9 — Rander Carrijo
    Preset padrão: Cyan Lumina (Dark)
    Obsidian 1.15.1+
    ========================================================================== */
@@ -526,9 +526,53 @@ a.tag,
   box-shadow: var(--ag-panel-inset), var(--shadow-l);
 }
 
-.graph-view.color-fill { color: var(--color-accent); }
-.graph-view.color-line { color: color-mix(in srgb, var(--color-accent) 28%, transparent); }
-.graph-view.color-line-highlight { color: var(--color-accent); }
+.theme-light {
+  --ag-graph-surface: #edf6ff;
+  --ag-graph-field: #c3daf2;
+  --ag-graph-signal: #1756a0;
+  --ag-graph-tag: #6f39a6;
+}
+
+.theme-dark {
+  --ag-graph-surface: #06162f;
+  --ag-graph-field: #142d57;
+  --ag-graph-signal: #9cf5ff;
+  --ag-graph-tag: #c9aaff;
+}
+
+.graph-view {
+  --graph-node: color-mix(in srgb, var(--color-accent) 68%, var(--ag-graph-signal));
+  --graph-node-focused: var(--ag-graph-signal);
+  --graph-node-tag: var(--ag-graph-tag);
+  --graph-node-attachment: var(--text-muted);
+  --graph-node-unresolved: var(--text-faint);
+  --graph-line: color-mix(in srgb, var(--graph-node) 23%, var(--ag-graph-surface));
+  --graph-text: var(--text-normal);
+
+  background-color: var(--ag-graph-surface);
+  background-image:
+    radial-gradient(ellipse at center, var(--ag-graph-field), transparent 63%),
+    radial-gradient(circle, color-mix(in srgb, var(--ag-graph-signal) 14%, transparent) 1px, transparent 1px);
+  background-position: 50% 50%, center;
+  background-size: 160% 160%, 24px 24px;
+}
+
+.graph-view.color-fill { color: var(--graph-node); }
+.graph-view.color-line { color: var(--graph-line); }
+.graph-view.color-line-highlight { color: var(--ag-graph-signal); }
+
+@keyframes ag-graph-field-drift {
+  0%, 100% { background-position: 24% 35%, center; }
+  25% { background-position: 70% 25%, center; }
+  50% { background-position: 76% 65%, center; }
+  75% { background-position: 30% 75%, center; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .graph-view:not([class*="color-"]) {
+    animation: ag-graph-field-drift 28s ease-in-out infinite;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   body {
