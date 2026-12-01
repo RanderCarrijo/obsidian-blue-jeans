@@ -531,6 +531,7 @@ a.tag,
   --ag-graph-field: #c3daf2;
   --ag-graph-signal: #1756a0;
   --ag-graph-tag: #6f39a6;
+  --ag-graph-label: #102944;
 }
 
 .theme-dark {
@@ -538,6 +539,7 @@ a.tag,
   --ag-graph-field: #142d57;
   --ag-graph-signal: #9cf5ff;
   --ag-graph-tag: #c9aaff;
+  --ag-graph-label: #e8f4ff;
 }
 
 .graph-view {
@@ -546,15 +548,18 @@ a.tag,
   --graph-node-tag: var(--ag-graph-tag);
   --graph-node-attachment: var(--text-muted);
   --graph-node-unresolved: var(--text-faint);
-  --graph-line: color-mix(in srgb, var(--graph-node) 23%, var(--ag-graph-surface));
-  --graph-text: var(--text-normal);
+  --graph-line: color-mix(in srgb, var(--graph-node) 34%, var(--ag-graph-surface));
+  --graph-text: var(--ag-graph-label);
+}
 
+:where([data-type="graph"], [data-type="localgraph"]) .view-content {
   background-color: var(--ag-graph-surface);
   background-image:
     radial-gradient(ellipse at center, var(--ag-graph-field), transparent 63%),
+    repeating-radial-gradient(circle at center, transparent 0 35px, color-mix(in srgb, var(--ag-graph-signal) 8%, transparent) 36px, transparent 37px 72px),
     radial-gradient(circle, color-mix(in srgb, var(--ag-graph-signal) 14%, transparent) 1px, transparent 1px);
-  background-position: 50% 50%, center;
-  background-size: 160% 160%, 24px 24px;
+  background-position: 50% 50%, center, center;
+  background-size: 160% 160%, 100% 100%, 24px 24px;
 }
 
 .graph-view.color-fill { color: var(--graph-node); }
@@ -562,14 +567,14 @@ a.tag,
 .graph-view.color-line-highlight { color: var(--ag-graph-signal); }
 
 @keyframes ag-graph-field-drift {
-  0%, 100% { background-position: 24% 35%, center; }
-  25% { background-position: 70% 25%, center; }
-  50% { background-position: 76% 65%, center; }
-  75% { background-position: 30% 75%, center; }
+  0%, 100% { background-position: 24% 35%, center, center; }
+  25% { background-position: 70% 25%, center, center; }
+  50% { background-position: 76% 65%, center, center; }
+  75% { background-position: 30% 75%, center, center; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .graph-view:not([class*="color-"]) {
+  :where([data-type="graph"], [data-type="localgraph"]) .view-content {
     animation: ag-graph-field-drift 28s ease-in-out infinite;
   }
 }
